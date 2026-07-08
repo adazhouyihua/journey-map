@@ -614,7 +614,7 @@ function buildYamlContent() {
     lines.push('# ============================================================');
     lines.push('# 未来旅程数据文件（YAML）');
     lines.push('# 用法：');
-    lines.push('#   python D:\\设计思维\\design-thinking-validation\\scripts\\journey.py 这个文件.yaml');
+    lines.push('#   python journey.py 这个文件.yaml');
     lines.push('# ============================================================');
     lines.push('');
     lines.push('title: ' + yamlStr(document.querySelector('h2')?.textContent?.replace(/^JOB[：:]\s*/, '').trim() || ''));

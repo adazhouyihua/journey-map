@@ -1,12 +1,12 @@
 # journey-map
 
-> 从访谈纪要到可视化现状旅程地图——一个通用 skill，任何 Claude agent 都能用。
+> 从访谈纪要到可视化现状旅程地图——一个通用 skill，任何 AI agent 都能用。
 
 把客户的"现状怎么做"拆解为**阶段 → 环节 → 行为/想法/情绪/需求**的四轨旅程图，输出结构化的 YAML + 可双击打开的交互式 HTML。
 
 ## 这是什么
 
-一个**可移植 skill**——核心就是 [`skills/journey-map/SKILL.md`](./skills/journey-map/SKILL.md) 这一个文件。把它丢给任何 Claude agent（Claude Code、Cursor、Copilot、API 自定义 agent……），agent 就会按照里面定义的步骤引导你完成旅程梳理。
+一个**可移植 skill**——核心就是 [`skills/journey-map/SKILL.md`](./skills/journey-map/SKILL.md) 这一个文件。把它丢给任何 AI agent（Claude Code、Codex、Cursor、Copilot……），agent 就会按照里面定义的步骤引导你完成旅程梳理。
 
 ```
 阶段1：接任务 → 阶段2：查资料 → 阶段3：分析 → 阶段4：写报告 → 阶段5：提交
@@ -34,7 +34,7 @@
 ## 5 分钟上手
 
 1. **看一眼示例**：[`examples/点外卖/`](./examples/点外卖/) — 双击 `现状旅程.html` 看效果，对照 `现状旅程.yaml` 看数据结构
-2. **把 skill 给 agent**：复制 [`skills/journey-map/SKILL.md`](./skills/journey-map/SKILL.md) 到你项目的 `.claude/skills/` 目录，或者直接用 `@skills/journey-map/SKILL.md` 引用
+2. **把 skill 给 agent**：复制 [`skills/journey-map/SKILL.md`](./skills/journey-map/SKILL.md) 到你项目的 skills 目录，或者直接对话中说「请按这个 skill 的步骤帮我梳理用户旅程」并附上文件
 3. **描述你要梳理的任务**：agent 会按 SKILL.md 定义的步骤引导你
 4. **得到 YAML**：对话完成后生成结构化 YAML 文件
 5. **渲染 HTML**：运行 `python scripts/journey.py <数据.yaml>` 生成可视化旅程地图
@@ -44,10 +44,11 @@
 
 ### 方式 A：安装为项目 skill（推荐）
 
-把 `skills/journey-map/SKILL.md` 复制到你项目的 skills 目录。不同工具的具体做法：
+把 `skills/journey-map/SKILL.md` 复制到你项目的 skills 目录：
 
-- **Claude Code**：放到 `.claude/skills/journey-map/SKILL.md`，然后对话中说"用 journey-map skill 梳理用户旅程"
-- **其他 agent**：直接在 prompt 中引用该文件，告诉 agent 按文件中的步骤执行
+- **Claude Code**：`.claude/skills/journey-map/SKILL.md`
+- **Codex**：在项目 agents 配置中引用该文件
+- **其他 agent**：直接在 prompt 中引用，告诉 agent 按文件中的步骤执行
 
 ### 方式 B：直接引用
 

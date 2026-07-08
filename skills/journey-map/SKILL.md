@@ -1,13 +1,13 @@
 ---
 name: journey-map
-description: 从访谈纪要（含客户原话）梳理用户现状旅程——输出结构化的 YAML 数据 + 可视化 HTML 旅程地图。通用 skill，任何 Claude agent 可用。
+description: 从访谈纪要（含客户原话）梳理用户现状旅程——输出结构化的 YAML 数据 + 可视化 HTML 旅程地图。通用 skill，任何 AI agent（Claude Code、Codex、Cursor 等）可用。
 ---
 
 # 用户旅程梳理 journey-map
 
 ## 这是什么
 
-一个可移植的 skill——把这个文件给任何 Claude agent，它就会按照本文定义的步骤引导你完成用户旅程梳理。
+一个可移植的 skill——把这个文件给任何 AI agent（Claude Code、Codex、Cursor 等），它就会按照本文定义的步骤引导你完成用户旅程梳理。
 
 ## 何时使用
 
