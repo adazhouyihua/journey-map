@@ -22,7 +22,7 @@
 
 ## 与 design-thinking-validation 的关系
 
-本 skill 是从 [design-thinking-validation](https://github.com/ada/design-thinking-validation) 中抽取出来的**独立子集**。
+本 skill 是从 [design-thinking-validation](https://github.com/adazhouyihua/design-thinking-validation) 中抽取出来的**独立子集**。
 
 | | design-thinking-validation | journey-map |
 |---|---|---|
@@ -146,6 +146,10 @@ journey-map/
 - 客户旅程地图（UX 实践通用）
 - 企业客户验证实践
 - zhouyihua 在工作中设计思维应用实践经验
+
+## 作者
+
+[@adazhouyihua](https://github.com/adazhouyihua)
 
 ## License
 
