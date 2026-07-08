@@ -1,0 +1,326 @@
+<!--
+模板说明（填写时请删除本注释块）：
+- 这是「现状旅程」HTML 模板，复刻设计思维 buyer 决策旅程的泳道时间轴风格
+- 左侧固定 5 条泳道：Doing / Thinking / Feeling（曲线）/ 证据 / 痛点
+- 顶部时间轴：每个阶段是一列，含 emoji icon + 阶段名
+- Feeling 行嵌入紧凑情绪曲线 sparkline（SVG 平滑曲线+渐变填充，跨全部阶段列）
+- 痛点行单独高亮（红色），下方再展开详述
+- 纯 inline CSS、无 JS、本地双击即可打开
+- 详见 reference/旅程梳理规范.md
+
+填写步骤：
+1. 替换 <JOB 标题> 为实际 JOB 名
+2. 调整 --stages 数（CSS 变量）= 实际阶段数
+3. 顶部 timeline-header 块按阶段数复制/删除（保持与 --stages 一致）
+4. Doing/Thinking/证据/痛点 4 行每行按阶段数复制单元格
+5. Feeling 行用一个 sparkline-cell 跨所有阶段列；按情绪评分规则改 SVG 坐标
+6. 末尾「关键痛点详述」按 1-N 个痛点展开
+7. 文件名保存为 现状旅程.html（不是 .md）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>现状旅程：<JOB 标题></title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 24px; background: #fafafa; color: #333; }
+  .header { margin-bottom: 24px; }
+  .header h1 { font-size: 24px; margin: 0 0 4px 0; }
+  .header .subtitle { color: #888; font-size: 13px; }
+
+  /* 主旅程网格 */
+  .journey {
+    display: grid;
+    grid-template-columns: 110px repeat(var(--stages, 5), minmax(140px, 1fr));
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* 顶部时间轴行 */
+  .timeline-header {
+    background: #f7f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 14px 10px 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    position: relative;
+  }
+  .timeline-header.lane-label-cell {
+    background: white;
+    border-right: 2px solid #e0e0e0;
+  }
+  .timeline-header .icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    background: #e8f5e9; color: #2e7d32;
+    border-radius: 50%; font-size: 18px;
+    border: 2px solid #c8e6c9;
+  }
+  .timeline-header .stage-name {
+    display: block; font-weight: 500; color: #333; margin-top: 6px; font-size: 13px;
+  }
+  /* 节点连接线（除第一个阶段外，左边连一根虚线） */
+  .timeline-header:not(.lane-label-cell):not(.first-stage)::before {
+    content: ""; position: absolute; top: 32px; left: -50%; right: 50%;
+    border-top: 2px dashed #c8e6c9; z-index: 0;
+  }
+
+  /* 泳道单元格通用 */
+  .cell {
+    padding: 10px 12px;
+    border-top: 1px solid #f0f0f0;
+    border-right: 1px solid #f5f5f5;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .cell:nth-child(var(--last-col)) { border-right: none; }
+  .lane-label-cell {
+    font-weight: 600; color: #555;
+    background: #fafafa;
+    border-right: 2px solid #e0e0e0;
+    display: flex; align-items: center;
+    font-size: 13px;
+  }
+
+  /* Doing */
+  .doing-item {
+    padding: 3px 10px;
+    background: #e3f2fd; color: #1565c0;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 2px 2px 2px 0;
+    font-weight: 500;
+  }
+
+  /* Thinking */
+  .thinking {
+    color: #6a1b9a;
+    font-style: italic;
+  }
+  .thinking::before { content: '" '; opacity: 0.6; }
+  .thinking::after { content: ' "'; opacity: 0.6; }
+
+  /* Feeling */
+  .feeling-tag {
+    padding: 2px 10px;
+    background: #fff3e0; color: #e65100;
+    border-radius: 12px;
+    display: inline-block;
+    margin: 2px 2px 2px 0;
+    font-size: 12px;
+  }
+
+  /* 证据 */
+  .evidence { color: #777; font-size: 12px; }
+  .evidence a { color: #1976d2; text-decoration: none; margin-right: 6px; }
+  .evidence a:hover { text-decoration: underline; }
+
+  /* 痛点行高亮 */
+  .pain-row { background: #fff5f5 !important; }
+  .pain-tag {
+    background: #ffcdd2; color: #c62828;
+    padding: 3px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 2px 2px 2px 0;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* 关键痛点 section */
+  .pain-points {
+    margin-top: 24px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .pain-points h2 { margin: 0 0 16px 0; font-size: 18px; color: #333; }
+  .pain-item {
+    border-left: 4px solid #ef5350;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    background: #fff5f5;
+    border-radius: 0 4px 4px 0;
+  }
+  .pain-item .pain-title { font-weight: 600; color: #c62828; margin-bottom: 6px; font-size: 14px; }
+  .pain-item .pain-rating { color: #ff9800; margin-left: 8px; }
+  .pain-item .pain-detail { color: #555; font-size: 13px; }
+  .pain-item .quote {
+    color: #555; font-style: italic;
+    margin-top: 8px; padding: 6px 12px;
+    border-left: 2px solid #ccc; background: rgba(255,255,255,0.6);
+    font-size: 13px;
+  }
+  .pain-item .quote a { color: #1976d2; text-decoration: none; font-size: 12px; margin-left: 6px; }
+
+  .footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+    color: #999; font-size: 12px;
+  }
+
+  @media print {
+    body { padding: 0; background: white; }
+    .journey { box-shadow: none; page-break-inside: avoid; }
+  }
+
+  /* 情绪曲线 sparkline（嵌入 Feeling 行） */
+  .sparkline-cell {
+    grid-column: 2 / -1;
+    padding: 4px 8px 2px;
+    background: #fafbfc;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .sparkline-cell svg {
+    width: 100%; height: 94px; display: block;
+  }
+  .sparkline-cell .spark-score {
+    fill: #555; font-size: 10px; font-weight: 600; text-anchor: middle;
+  }
+  .sparkline-cell .spark-feel {
+    fill: #6a1b9a; font-size: 10px; text-anchor: middle; font-style: italic;
+  }
+  .sparkline-cell .spark-axis {
+    display: flex; justify-content: space-between;
+    font-size: 10px; color: #999; padding: 0 4px;
+  }
+  .sparkline-cell .spark-mid { color: #bbb; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>现状旅程：<JOB 标题></h1>
+  <div class="subtitle">关联 JOB：<a href="./JOB.md">JOB.md</a> · 关联 Needs：<a href="./Needs.md">Needs.md</a> · 衔接 skill：customer-insight</div>
+</div>
+
+<div class="journey" style="--stages: 5">
+
+  <!-- ============ 第 1 行：顶部时间轴 ============ -->
+  <div class="timeline-header lane-label-cell"></div>
+  <div class="timeline-header first-stage"><div class="icon">🎯</div><span class="stage-name">阶段1：接受任务</span></div>
+  <div class="timeline-header"><div class="icon">🔍</div><span class="stage-name">阶段2：收集线索</span></div>
+  <div class="timeline-header"><div class="icon">⚖️</div><span class="stage-name">阶段3：形成判定</span></div>
+  <div class="timeline-header"><div class="icon">📝</div><span class="stage-name">阶段4：撰写报告</span></div>
+  <div class="timeline-header"><div class="icon">📤</div><span class="stage-name">阶段5：提交审核</span></div>
+
+  <!-- ============ 第 2 行：Doing ============ -->
+  <div class="cell lane-label-cell">Doing</div>
+  <div class="cell"><span class="doing-item">具体动作1</span><span class="doing-item">具体动作2</span></div>
+  <div class="cell"><span class="doing-item">动作</span><span class="doing-item">动作</span></div>
+  <div class="cell"><span class="doing-item">动作</span></div>
+  <div class="cell"><span class="doing-item">动作</span></div>
+  <div class="cell"><span class="doing-item">动作</span></div>
+
+  <!-- ============ 第 3 行：Thinking ============ -->
+  <div class="cell lane-label-cell">Thinking</div>
+  <div class="cell"><span class="thinking">客户心里的话</span></div>
+  <div class="cell"><span class="thinking">客户心里的话</span></div>
+  <div class="cell"><span class="thinking">客户心里的话</span></div>
+  <div class="cell"><span class="thinking">客户心里的话</span></div>
+  <div class="cell"><span class="thinking">客户心里的话</span></div>
+
+  <!-- ============ 第 4 行：Feeling（情绪曲线 sparkline）============ -->
+  <!--
+  填写说明（生成时请删除本注释）：
+  - 不再列 chip，整行用 sparkline 表达；多 Feeling 共存时在 spark-feel 文本中用 "/" 分隔（如 "例行/警觉"）
+  - 给每阶段一个代表分（1-5，可 0.5 步长；多 Feeling 取最痛主导分）
+  - viewBox 固定 0 0 600 84 不变；sparkline-cell 用 grid-column: 2/-1 自动跨满阶段列
+  - X 坐标公式（N 阶段时第 i 阶段点中心，i 从 0 起）：x_i = 600 * (i + 0.5) / N
+    - 5 阶段：60, 180, 300, 420, 540（步长 120）
+    - 6 阶段：50, 150, 250, 350, 450, 550（步长 100）
+    - 7 阶段：~43, ~129, ~214, ~300, ~386, ~471, ~557（步长 ≈85.7）
+  - Y 坐标公式：Y = 4 + (5 - 分值) × 15.5（5→Y=4, 1→Y=66）
+  - 曲线 path 用 cubic Bezier 平滑串接，控制点偏移 step×0.4
+  - 填充 path 同曲线 path，再追加 L lastX 84 L firstX 84 Z 闭合到底边
+  - 详见 reference/旅程梳理规范.md
+  -->
+  <div class="cell lane-label-cell">Feeling</div>
+  <div class="cell sparkline-cell">
+    <svg viewBox="0 -10 600 94" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="emotion-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#81c784" stop-opacity="0.45"/>
+          <stop offset="50%" stop-color="#ffd54f" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#e57373" stop-opacity="0.45"/>
+        </linearGradient>
+      </defs>
+      <line x1="0" y1="35" x2="600" y2="35" stroke="#e0e0e0" stroke-dasharray="3,3" stroke-width="1"/>
+      <!-- 以下是 5 阶段示例（步长 120）：分值 [4.0, 2.5, 3.5, 2.5, 5.0]、Y [19, 42.75, 27.25, 42.75, 4] -->
+      <path d="M 60 19 C 108 19, 132 42.75, 180 42.75 C 228 42.75, 252 27.25, 300 27.25 C 348 27.25, 372 42.75, 420 42.75 C 468 42.75, 492 4, 540 4 L 540 84 L 60 84 Z" fill="url(#emotion-grad)"/>
+      <path d="M 60 19 C 108 19, 132 42.75, 180 42.75 C 228 42.75, 252 27.25, 300 27.25 C 348 27.25, 372 42.75, 420 42.75 C 468 42.75, 492 4, 540 4" stroke="#6a1b9a" stroke-width="2" fill="none"/>
+      <g fill="#6a1b9a">
+        <circle cx="60" cy="19" r="3.5"/>
+        <circle cx="180" cy="42.75" r="3.5"/>
+        <circle cx="300" cy="27.25" r="3.5"/>
+        <circle cx="420" cy="42.75" r="3.5"/>
+        <circle cx="540" cy="4" r="3.5"/>
+      </g>
+      <text class="spark-score" x="60" y="11">4.0</text>
+      <text class="spark-score" x="180" y="34">2.5</text>
+      <text class="spark-score" x="300" y="19">3.5</text>
+      <text class="spark-score" x="420" y="34">2.5</text>
+      <text class="spark-score" x="540" y="-4">5.0</text>
+      <text class="spark-feel" x="60" y="80">代表情绪</text>
+      <text class="spark-feel" x="180" y="80">代表情绪</text>
+      <text class="spark-feel" x="300" y="80">代表情绪</text>
+      <text class="spark-feel" x="420" y="80">代表情绪</text>
+      <text class="spark-feel" x="540" y="80">代表情绪</text>
+    </svg>
+    <div class="spark-axis"><span>5 极正</span><span class="spark-mid">3 中性</span><span>1 极负</span></div>
+  </div>
+
+  <!-- ============ 第 5 行：证据 ============ -->
+  <div class="cell lane-label-cell">证据</div>
+  <div class="cell evidence"><a href="../访谈纪要/示例.md#L4">#L4</a></div>
+  <div class="cell evidence"><a href="../访谈纪要/示例.md#L12">#L12</a></div>
+  <div class="cell evidence"><a href="../访谈纪要/示例.md#L18">#L18</a></div>
+  <div class="cell evidence"><a href="../访谈纪要/示例.md#L22">#L22</a></div>
+  <div class="cell evidence"><a href="../访谈纪要/示例.md#L30">#L30</a></div>
+
+  <!-- ============ 第 6 行：痛点行（高亮） ============ -->
+  <div class="cell lane-label-cell pain-row">痛点</div>
+  <div class="cell pain-row"></div>
+  <div class="cell pain-row"><span class="pain-tag">⚠️ 痛点描述</span></div>
+  <div class="cell pain-row"></div>
+  <div class="cell pain-row"><span class="pain-tag">⚠️ 痛点描述</span></div>
+  <div class="cell pain-row"></div>
+
+</div>
+
+<!-- 关键痛点详述 -->
+<div class="pain-points">
+  <h2>关键痛点详述（按强度排序）</h2>
+
+  <div class="pain-item">
+    <div class="pain-title">1. <痛点标题> <span class="pain-rating">⭐⭐⭐⭐⭐</span></div>
+    <div class="pain-detail">
+      所在阶段：<阶段名><br>
+      为什么痛：<具体描述>
+    </div>
+    <div class="quote">"<客户原话>" <a href="../访谈纪要/示例.md#L12">#L12</a></div>
+  </div>
+
+  <div class="pain-item">
+    <div class="pain-title">2. <痛点标题> <span class="pain-rating">⭐⭐⭐⭐</span></div>
+    <div class="pain-detail">
+      所在阶段：<阶段名><br>
+      为什么痛：<具体描述>
+    </div>
+    <div class="quote">"<客户原话>" <a href="../访谈纪要/示例.md#L22">#L22</a></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  自检：Doing ≤ 10 字 · Thinking 客户口吻 · Feeling 情绪词 · 每个 Doing 有证据锚点 · 关键痛点标出 · 详见 reference/旅程梳理规范.md
+</div>
+
+</body>
+</html>

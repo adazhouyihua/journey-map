@@ -1,0 +1,49 @@
+# ============================================================
+# 现状旅程数据文件（YAML）
+# ============================================================
+# 这份 YAML 描述一个或多个 JOB 的"现状旅程"，由 scripts/journey.py 渲染为 HTML。
+#
+# 用法：
+#   python scripts/journey.py 这个文件.yaml
+#   # 生成同目录下 现状旅程.html
+#
+# customer-insight skill 会自动调用脚本——你只需要把这份 YAML 填好。
+#
+# 填写规则详见 reference/旅程梳理规范.md
+# ============================================================
+
+# 旅程标题（页面 H2）
+title: <JOB 标题>
+
+# 阶段数组——每个 phase 对应一个 JOB 或一个大的业务阶段，内含若干环节
+phases:
+  - name: JOB 1：<阶段名>
+    stages:
+      - name: <环节名>              # 环节名（第二行时间轴）
+        behaviors:                   # 行为列表（"动词+名词"，≤10 字）
+          - <行为1>
+          - <行为2>
+        thoughts:                    # 想法列表（客户内心话）
+          - summary: <一句话概括>
+            detail: <展开说明>      # 可选，与 summary 相同时省略
+        feeling_value: 3.0          # 情绪 5 级评分（1 极负 - 5 极正，可 0.5 步长）
+        feeling_label: <情绪词>     # 代表情绪文字
+        touchpoints:                # 触点（可选）
+          - <触点1>
+        needs:                      # 需求列表（该环节产生的 Needs）
+          - summary: <需求概括>       # 不能写解决方案！如写"减少登录耗时"而非"统一登录入口"
+            is_important: true      # 是否为关键需求（可选）
+            detail: <Need 完整句式> # 角色 + 需要一种方法来 + 做某事 + 然后 + 受益
+                                    # 详见 reference/Needs句式规范.md
+
+  - name: JOB 2：<第二阶段名>
+    stages:
+      - name: <环节名>
+        behaviors: [<行为1>, <行为2>]
+        thoughts:
+          - summary: <想法概括>
+        feeling_value: 2.5
+        feeling_label: <情绪词>
+        needs:
+          - summary: <需求概括>
+            detail: <Need 完整句式>
