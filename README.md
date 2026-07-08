@@ -135,8 +135,8 @@ journey-map/
 ├── reference/
 │   └── 旅程梳理规范.md           # 完整方法论 + 自检清单
 ├── templates/
-│   ├── 现状旅程.yaml             # YAML 数据模板
-│   └── 现状旅程.html             # HTML 静态模板（旧版，供参考）
+│   ├── 现状旅程.yaml             # YAML 数据模板（输入）
+│   └── 现状旅程.html             # HTML 示例（由 journey.py 从 YAML 生成，含编辑工具栏）
 ├── scripts/
 │   └── journey.py               # YAML → HTML 渲染脚本
 ├── README.md
