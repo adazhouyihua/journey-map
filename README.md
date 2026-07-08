@@ -145,6 +145,7 @@ journey-map/
 - 《与运气竞争》（JOB To Be Done）
 - 客户旅程地图（UX 实践通用）
 - 企业客户验证实践
+- zhouyihua 在工作中设计思维应用实践经验
 
 ## License
 
