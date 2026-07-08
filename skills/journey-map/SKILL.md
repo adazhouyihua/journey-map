@@ -16,6 +16,8 @@ description: 从访谈纪要（含客户原话）梳理用户现状旅程——�
 - 作为产品方案设计前的基础输入（跨客户 Needs 汇总的前一步）
 
 > 本 skill 可独立使用，也可作为完整设计思维工作流中的一环。如需完整闭环（需求假设→客户洞察→方案设计→验证），请使用 [design-thinking-validation](https://github.com/ada/design-thinking-validation) plugin。
+>
+> 📂 完整示例见 [`examples/点外卖/`](../examples/点外卖/)——打开 `现状旅程.html` 看效果，对照 `现状旅程.yaml` 看数据结构。
 
 ## 工作机制
 

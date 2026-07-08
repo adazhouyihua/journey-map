@@ -14,3 +14,4 @@ Thumbs.db
 # Output files (user-generated journeys)
 *.html
 !templates/*.html
+!examples/**/*.html

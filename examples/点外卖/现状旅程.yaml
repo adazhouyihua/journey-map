@@ -1,0 +1,130 @@
+# ============================================================
+# 现状旅程数据文件（YAML）— 示例：点一份外卖
+# ============================================================
+# 这是一个 2C 示例，展示如何用本 skill 梳理用户旅程。
+# 运行：python scripts/journey.py examples/点外卖/现状旅程.yaml
+# ============================================================
+
+title: 点一份外卖
+
+phases:
+  - name: 选餐决策
+    stages:
+      - name: 打开App
+        behaviors:
+          - 打开外卖App
+          - 看首页推荐
+        thoughts:
+          - summary: 今天吃什么……
+            detail: 每天最难的决定。想吃点好的又不想太贵，看了一圈推荐全是昨天看过的店
+        feeling_value: 3.0
+        feeling_label: 例行
+        needs:
+          - summary: 快速发现想吃的新店
+            detail: 上班族 需要一种方法来 在3分钟内从没吃过的店里发现今天想吃的 然后 不用每天翻同样的推荐列表纠结半天
+
+      - name: 筛选比价
+        behaviors:
+          - 切换店铺比价
+          - 算满减金额
+        thoughts:
+          - summary: 满减算下来到底多少钱
+            detail: 标价28，满30减8，再加2块配送费，配个什么刚好凑满减又不多花钱？
+          - summary: 这家评分4.8，但评论怎么全是"味道好"三个字
+            detail: 看着像刷的。往下翻半天才找到一条带图的真实评价
+        feeling_value: 2.0
+        feeling_label: 烦躁
+        needs:
+          - summary: 一眼看清实际到手价
+            detail: 上班族 需要一种方法来 在看到一道菜时直接知道满减凑单后的实际到手价 然后 不用来回切换店铺做心算
+
+      - name: 选规格加购
+        behaviors:
+          - 选规格辣度
+          - 加购物车
+        thoughts:
+          - summary: 微辣和中辣到底差多少
+            detail: 上次点中辣辣哭了，这次点微辣又完全没味。能不能有个参考
+        feeling_value: 2.5
+        feeling_label: 纠结
+
+  - name: 下单支付
+    stages:
+      - name: 凑满减用券
+        behaviors:
+          - 凑满减金额
+          - 翻优惠券
+        thoughts:
+          - summary: 券永远差一毛钱才能用
+            detail: 满35减5的券，凑到34.9，再加一个配菜跳到42。每次都在"多花7块省5块"和"放弃这张券"之间纠结
+        feeling_value: 1.5
+        feeling_label: 崩溃
+        needs:
+          - summary: 优惠券自动最优匹配
+            detail: 上班族 需要一种方法来 不用自己试凑就知道当前订单使用哪张券最划算 然后 不被"差一毛"的挫败感折磨
+            is_important: true
+
+      - name: 确认支付
+        behaviors:
+          - 填备注
+          - 选支付方式
+        thoughts:
+          - summary: 配送费怎么又涨了一块
+            detail: 上周点同一家还免配送费，今天就要2块了。而且预计送达时间写30分钟，实际从来没准时过
+        feeling_value: 2.5
+        feeling_label: 不爽
+
+  - name: 等待配送
+    stages:
+      - name: 反复刷新状态
+        behaviors:
+          - 打开订单页
+          - 看骑手位置
+        thoughts:
+          - summary: 骑手在地图上转了三圈了
+            detail: 明明显示取餐完成，但骑手图标在十字路口转了五分钟。他是不是同时接了5单在绕路？
+          - summary: 预计时间超了还没到
+            detail: 说好的12:15，已经12:25了，下午1点还有会。要不要打电话催一下？
+        feeling_value: 1.5
+        feeling_label: 焦虑
+        needs:
+          - summary: 得知真实等待时间
+            detail: 上班族 需要一种方法来 在下单时就获得靠谱的送达时间预估（而非"最快30分钟"） 然后 决定是等还是换一家、不被虚假预计时间耽误后续安排
+            is_important: true
+
+      - name: 接骑手电话
+        behaviors:
+          - 接听骑手电话
+          - 告知具体位置
+        thoughts:
+          - summary: 又找不到地方了
+            detail: 明明备注写了"3号楼靠花园一侧的货梯"，每次骑手还是打电话说找不到。是不是备注根本没人看？
+        feeling_value: 2.0
+        feeling_label: 烦躁
+
+  - name: 取餐用餐
+    stages:
+      - name: 下楼取餐
+        behaviors:
+          - 找骑手位置
+          - 核对订单
+        thoughts:
+          - summary: 汤洒了一半
+            detail: 塑料袋底全是红油，餐盒歪在袋子里。幸好备注了多要一包纸巾
+        feeling_value: 2.0
+        feeling_label: 无奈
+        needs:
+          - summary: 餐品完好送达
+            detail: 上班族 需要一种方法来 确保汤类和易洒餐品在配送中保持完好 然后 不用每次打开袋子前做心理准备
+
+      - name: 开吃评价
+        behaviors:
+          - 拍照开吃
+          - 给评价
+        thoughts:
+          - summary: 味道还行，但量好像又少了
+            detail: 上次点这份还有个溏心蛋，今天没了也没说一声
+          - summary: 懒得写评价了
+            detail: 不算差但也没多好。系统又弹窗要我打赏骑手……汤都洒了还要我打赏？
+        feeling_value: 3.0
+        feeling_label: 平静

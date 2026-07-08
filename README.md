@@ -37,7 +37,8 @@
 
 ## 5 分钟上手
 
-1. **安装**：将本仓库克隆到本地，加载为 Claude Code plugin
+1. **看一眼示例**：[`examples/点外卖/`](./examples/点外卖/) 是一个用 2C 场景（点外卖）做的完整旅程梳理示例——打开 `现状旅程.html` 直接看效果，对照 `现状旅程.yaml` 看数据结构
+2. **安装**：将本仓库克隆到本地，加载为 Claude Code plugin
 2. **准备输入**：手上有访谈纪要最好，没有的话口述也可以
 3. **触发 skill**：在 Claude Code 中输入 `/journey-map`
 4. **对话引导**：skill 会问你「要梳理哪个任务的旅程？」，然后逐步引导你拆解阶段、环节、行为、想法、情绪、需求
@@ -139,6 +140,8 @@ journey-map/
 │   └── 现状旅程.html             # HTML 示例（由 journey.py 从 YAML 生成，含编辑工具栏）
 ├── scripts/
 │   └── journey.py               # YAML → HTML 渲染脚本
+├── examples/
+│   └── 点外卖/                   # 2C 完整示例（YAML + 渲染 HTML）
 ├── README.md
 └── LICENSE                      # MIT
 ```
