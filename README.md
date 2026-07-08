@@ -1,14 +1,12 @@
 # journey-map
 
-> 从访谈纪要到可视化现状旅程地图——一个独立的 Claude Code skill。
+> 从访谈纪要到可视化现状旅程地图——一个通用 skill，任何 Claude agent 都能用。
 
 把客户的"现状怎么做"拆解为**阶段 → 环节 → 行为/想法/情绪/需求**的四轨旅程图，输出结构化的 YAML + 可双击打开的交互式 HTML。
 
 ## 这是什么
 
-一个 Claude Code skill，专门做一件事：**用户现状旅程梳理**。
-
-给它访谈纪要（或口述），它会通过对话引导你把客户完成某个任务的流程拆解为：
+一个**可移植 skill**——核心就是 [`skills/journey-map/SKILL.md`](./skills/journey-map/SKILL.md) 这一个文件。把它丢给任何 Claude agent（Claude Code、Cursor、Copilot、API 自定义 agent……），agent 就会按照里面定义的步骤引导你完成旅程梳理。
 
 ```
 阶段1：接任务 → 阶段2：查资料 → 阶段3：分析 → 阶段4：写报告 → 阶段5：提交
@@ -24,55 +22,52 @@
 
 ## 与 design-thinking-validation 的关系
 
-本 skill 是从 [design-thinking-validation](https://github.com/ada/design-thinking-validation) plugin 中抽取出来的**独立子集**。
+本 skill 是从 [design-thinking-validation](https://github.com/ada/design-thinking-validation) 中抽取出来的**独立子集**。
 
 | | design-thinking-validation | journey-map |
 |---|---|---|
 | 范围 | 完整闭环：假设→洞察→方案→验证 | 只做旅程梳理 |
-| Skills | 4 个（visit-prep / customer-insight / solution-design / validation-conclude） | 1 个（journey-map） |
+| Skills | 4 个 | 1 个 |
 | 依赖 | 互相衔接 | 完全独立 |
 | 适用场景 | 系统性客户验证项目 | 任何需要梳理用户旅程的场景 |
 
-如果你只需要旅程梳理这一环，用本 skill 更轻量。如果需要完整设计思维工作流，用 design-thinking-validation。
-
 ## 5 分钟上手
 
-1. **看一眼示例**：[`examples/点外卖/`](./examples/点外卖/) 是一个用 2C 场景（点外卖）做的完整旅程梳理示例——打开 `现状旅程.html` 直接看效果，对照 `现状旅程.yaml` 看数据结构
-2. **安装**：将本仓库克隆到本地，加载为 Claude Code plugin
-2. **准备输入**：手上有访谈纪要最好，没有的话口述也可以
-3. **触发 skill**：在 Claude Code 中输入 `/journey-map`
-4. **对话引导**：skill 会问你「要梳理哪个任务的旅程？」，然后逐步引导你拆解阶段、环节、行为、想法、情绪、需求
-5. **生成 YAML**：对话完成后生成结构化 YAML 文件
-6. **渲染 HTML**：运行 `python scripts/journey.py <数据.yaml>` 生成可视化旅程地图
-7. **打开查看**：双击 HTML 文件即可查看；点击「编辑模式」可在浏览器中直接修改
+1. **看一眼示例**：[`examples/点外卖/`](./examples/点外卖/) — 双击 `现状旅程.html` 看效果，对照 `现状旅程.yaml` 看数据结构
+2. **把 skill 给 agent**：复制 [`skills/journey-map/SKILL.md`](./skills/journey-map/SKILL.md) 到你项目的 `.claude/skills/` 目录，或者直接用 `@skills/journey-map/SKILL.md` 引用
+3. **描述你要梳理的任务**：agent 会按 SKILL.md 定义的步骤引导你
+4. **得到 YAML**：对话完成后生成结构化 YAML 文件
+5. **渲染 HTML**：运行 `python scripts/journey.py <数据.yaml>` 生成可视化旅程地图
+6. **打开查看**：双击 HTML 即可，点击「编辑模式」还能在浏览器里直接改
 
-## 使用方法
+## 使用方式
 
-### 1. 作为 Claude Code skill 使用
+### 方式 A：安装为项目 skill（推荐）
 
-```bash
-# 在 Claude Code 中输入
-/journey-map
+把 `skills/journey-map/SKILL.md` 复制到你项目的 skills 目录。不同工具的具体做法：
+
+- **Claude Code**：放到 `.claude/skills/journey-map/SKILL.md`，然后对话中说"用 journey-map skill 梳理用户旅程"
+- **其他 agent**：直接在 prompt 中引用该文件，告诉 agent 按文件中的步骤执行
+
+### 方式 B：直接引用
+
+把本仓库 clone 到本地，在任何 agent 对话中：
+
+```
+请阅读 D:\journey\skills\journey-map\SKILL.md，然后按其中的步骤帮我梳理用户旅程。
 ```
 
-然后跟随对话引导，描述你要梳理的客户任务。
+### 方式 C：直接用 journey.py 脚本
 
-### 2. 直接使用 journey.py 脚本
-
-如果你已经手动填好了 YAML 数据文件：
+如果已经手动填好了 YAML：
 
 ```bash
-# 安装依赖
 pip install pyyaml
-
-# 渲染为 HTML
 python scripts/journey.py my-journey.yaml
-
-# 指定输出路径
 python scripts/journey.py my-journey.yaml -o output/现状旅程.html
 ```
 
-### 3. HTML 编辑功能
+### HTML 编辑功能
 
 生成的 HTML 自带编辑工具栏：
 
@@ -92,7 +87,7 @@ python scripts/journey.py my-journey.yaml -o output/现状旅程.html
 
 ```
 <你的工作目录>/
-└── <JOB名>/
+└── <任务名>/
     ├── 现状旅程.yaml    # 结构化数据
     └── 现状旅程.html    # 可视化旅程地图
 ```
@@ -128,22 +123,20 @@ feeling_value ≤ 2 的环节自动标红，让团队一眼识别痛点。
 
 ```
 journey-map/
-├── .claude-plugin/
-│   └── plugin.json              # Claude Code plugin 声明
 ├── skills/
 │   └── journey-map/
-│       └── SKILL.md             # Skill 定义（核心）
+│       └── SKILL.md               # 🔑 唯一核心——任何 agent 读它就够
 ├── reference/
-│   └── 旅程梳理规范.md           # 完整方法论 + 自检清单
+│   └── 旅程梳理规范.md             # 完整方法论 + 自检清单
 ├── templates/
-│   ├── 现状旅程.yaml             # YAML 数据模板（输入）
-│   └── 现状旅程.html             # HTML 示例（由 journey.py 从 YAML 生成，含编辑工具栏）
+│   ├── 现状旅程.yaml               # YAML 数据模板（输入）
+│   └── 现状旅程.html               # HTML 渲染示例
 ├── scripts/
-│   └── journey.py               # YAML → HTML 渲染脚本
+│   └── journey.py                 # YAML → HTML 渲染脚本
 ├── examples/
-│   └── 点外卖/                   # 2C 完整示例（YAML + 渲染 HTML）
+│   └── 点外卖/                     # 2C 完整示例（YAML + HTML）
 ├── README.md
-└── LICENSE                      # MIT
+└── LICENSE                        # MIT
 ```
 
 ## 灵感来源

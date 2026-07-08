@@ -1,9 +1,13 @@
 ---
 name: journey-map
-description: 从访谈纪要（含客户原话）梳理用户现状旅程——输出结构化的 YAML 数据 + 可视化 HTML 旅程地图。Use when mapping a customer's current-state journey from interview data.
+description: 从访谈纪要（含客户原话）梳理用户现状旅程——输出结构化的 YAML 数据 + 可视化 HTML 旅程地图。通用 skill，任何 Claude agent 可用。
 ---
 
 # 用户旅程梳理 journey-map
+
+## 这是什么
+
+一个可移植的 skill——把这个文件给任何 Claude agent，它就会按照本文定义的步骤引导你完成用户旅程梳理。
 
 ## 何时使用
 
@@ -15,7 +19,7 @@ description: 从访谈纪要（含客户原话）梳理用户现状旅程——�
 - 团队讨论时需要一个可视化载体来对齐客户痛点认知
 - 作为产品方案设计前的基础输入（跨客户 Needs 汇总的前一步）
 
-> 本 skill 可独立使用，也可作为完整设计思维工作流中的一环。如需完整闭环（需求假设→客户洞察→方案设计→验证），请使用 [design-thinking-validation](https://github.com/ada/design-thinking-validation) plugin。
+> 本 skill 可独立使用，也可作为完整设计思维工作流中的一环。如需完整闭环（需求假设→客户洞察→方案设计→验证），请配合 [design-thinking-validation](https://github.com/ada/design-thinking-validation) 的其他 skills 一起使用。
 >
 > 📂 完整示例见 [`examples/点外卖/`](../examples/点外卖/)——打开 `现状旅程.html` 看效果，对照 `现状旅程.yaml` 看数据结构。
 
