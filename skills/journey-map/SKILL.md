@@ -134,3 +134,9 @@ python scripts/journey.py <数据文件.yaml> [-o <输出.html>]
 - [ ] 关键环节的 needs 已填写，关键需求已标 is_important: true
 - [ ] 输出为 HTML 文件，由 scripts/journey.py 渲染
 - [ ] 情绪曲线已填（feeling_value 评分、曲线自动渲染）
+
+## 来源
+
+- 作者：[@adazhouyihua](https://github.com/adazhouyihua)
+- 仓库：[journey-map](https://github.com/adazhouyihua/journey-map)
+- 灵感：IBM 设计思维 + JOB To Be Done + zhouyihua 工作实践经验
